@@ -15,7 +15,10 @@ I build AI features and the software around them: the model or LLM pipeline, the
 
 <a href="https://github.com/AsjalAbdullahButt/Defect_Detection_System"><img src="assets/defect-detection.svg" width="100%" alt="Metal castings pass under a scanner and come out marked normal, defective or needs review"></a>
 
-Finds faulty metal castings from a photo and sends uncertain cases to a person. It scored **0.90 F1 on 1,300 external images** and 0.998 on the official test set, and runs on an ordinary CPU.
+Finds faulty metal castings from a photo and sends uncertain cases to a person. **0.90 F1 on 1,300 external images**, running on an ordinary CPU.
+
+- **Hard problem:** the dataset's own test split leaked. 64 test images were exact copies of training images, and many more showed the same part rotated or flipped. I matched images by content, removed 588 copies, and added a check that fails if any overlap comes back.
+- **What broke:** on photos from a second source, F1 fell from 0.998 to 0.90. The model had learned to use brightness, so it missed bright defective parts. Uncertain scores now go to a person, which catches some of these misses but not all.
 
 `PyTorch` `ONNX` `FastAPI` `Streamlit` `Docker`
 
@@ -23,17 +26,21 @@ Finds faulty metal castings from a photo and sends uncertain cases to a person. 
 
 <a href="https://github.com/AsjalAbdullahButt/PaperTrail"><img src="assets/papertrail.svg" width="100%" alt="A question is answered with two cited papers, and a third claim is struck out as unsupported"></a>
 
-Answers questions from your documents, cites its sources and flags claims they don't support. Measured on a **46-question test set** over 14 research papers, with **269 backend tests**.
+Answers questions from your documents, cites its sources and flags claims they don't support. Tested with **46 questions over 14 research papers**.
 
-`RAG` `FastAPI` `Next.js` `MySQL` `Redis` `Docker`
+- **Hard problem:** search found the right paper 93% of the time, but the right passage only 49% of the time. Adding a second model to re-rank the results raised that to 64%.
+
+`RAG` `FastAPI` `Next.js` `MySQL` `Redis` `Docker` · [Built July to November 2026](https://github.com/AsjalAbdullahButt/PaperTrail/commits)
 
 ### [Thrive AI](https://github.com/AsjalAbdullahButt/Thrive-AI)
 
 <a href="https://github.com/AsjalAbdullahButt/Thrive-AI"><img src="assets/thrive-ai.svg" width="100%" alt="Wearable signals feed a phone app that shows a stress estimate and a supportive chat"></a>
 
-Wellness app that estimates stress from wearable data. Final-year project, team of three: I built the **Flutter app, FastAPI backend and AI chat**, which screens messages for crisis language before they reach the LLM.
+Wellness app that estimates stress from wearable data. Final-year project, team of three: I built the **Flutter app, FastAPI backend and AI chat**.
 
-`Flutter` `FastAPI` `Groq` `scikit-learn` `MySQL`
+- **What broke:** the limit on admin key guesses never triggered, and 25 wrong keys in a row got through. The key check ran before the limiter. I moved the limit in front of it and added a test that the 21st guess is blocked.
+
+`Flutter` `FastAPI` `Groq` `scikit-learn` `MySQL` · [Built May to December 2026](https://github.com/AsjalAbdullahButt/Thrive-AI/commits)
 
 ### [Rehearse](https://github.com/AsjalAbdullahButt/Rehearse)
 
@@ -41,15 +48,20 @@ Wellness app that estimates stress from wearable data. Final-year project, team 
 
 Mock interview coach that asks questions aloud, transcribes your answers and scores them. Pace, pauses and filler words are **calculated in code**, not guessed by an LLM.
 
-`Next.js` `TypeScript` `FastAPI` `Whisper` `Groq` `MySQL`
+- **Hard problem:** two open tabs renewing the same login looked like a stolen session, so users were signed out everywhere. I added a database lock and a short grace period, and real reuse still ends the session.
+- **What broke:** normal recordings were rejected. Browsers label them `audio/webm;codecs=opus`, but the server only accepted exactly `audio/webm`. It now ignores the codec part and still checks the file itself.
+
+`Next.js` `TypeScript` `FastAPI` `Whisper` `Groq` `MySQL` · [Built September to October 2026](https://github.com/AsjalAbdullahButt/Rehearse/commits)
 
 ### [E-Commerce Platform](https://github.com/AsjalAbdullahButt/E-Commerce-Website)
 
 <a href="https://github.com/AsjalAbdullahButt/E-Commerce-Website"><img src="assets/e-commerce.svg" width="100%" alt="A customer orders, stock drops from 12 to 11, the item is packed, and a rider delivers it"></a>
 
-Online store with separate customer, admin and rider apps. **Stock is reserved at checkout** and repeated orders aren't duplicated. Takes Stripe, JazzCash, EasyPaisa and cash on delivery.
+Online store with separate customer, admin and rider apps. **Stock is reserved at checkout** and repeated orders aren't duplicated.
 
-`FastAPI` `MySQL` `JavaScript` `Docker` `GitHub Actions`
+- **What broke:** products added by an admin couldn't be bought. The admin page saved stock per size and colour, while checkout read an old single stock field. I fixed the mismatch and added a test that covers creating a product through to buying it.
+
+`FastAPI` `MySQL` `JavaScript` `Docker` `GitHub Actions` · [Built May to July 2026](https://github.com/AsjalAbdullahButt/E-Commerce-Website/commits)
 
 ## Skills
 
