@@ -1,8 +1,8 @@
-<a href="#projects"><img src="assets/banner.svg" width="100%" alt="Asjal Abdullah Butt, AI/ML Engineer. The question 'Can Asjal ship AI?' is answered with two cited projects."></a>
+<a href="#projects"><img src="assets/banner.svg" width="100%" alt="Asjal Abdullah Butt, AI/ML Engineer. The question 'What has Asjal built?' is answered with two cited projects."></a>
 
 ### AI/ML Engineer working on LLMs, RAG, computer vision and Flutter apps
 
-BS Computer Science, FAST-NUCES Lahore, 2026. **Open to full-time roles: remote, Pakistan or relocation.**
+BS Computer Science, FAST-NUCES Lahore, 2026.
 
 I build AI features and the software around them: the model or LLM pipeline, the FastAPI backend, and the web or Flutter app people use. I test models on data they haven't seen, and I publish the results, including where they fall short.
 
