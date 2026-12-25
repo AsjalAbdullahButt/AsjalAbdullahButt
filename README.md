@@ -87,4 +87,4 @@ Online store with separate customer, admin and rider apps. **Stock is reserved a
 
 ## Contact
 
-Hiring for an AI or machine learning role? Email [asjal.abdullah.butt@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=asjal.abdullah.butt@gmail.com&su=Hi%20Asjal) or message me on [LinkedIn](https://www.linkedin.com/in/asjal-abdullah).
+Questions about my work? Email me at [asjal.abdullah.butt@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=asjal.abdullah.butt@gmail.com&su=Hi%20Asjal) or message me on [LinkedIn](https://www.linkedin.com/in/asjal-abdullah).
